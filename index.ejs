@@ -1,0 +1,27 @@
+<%- include("header.ejs") %>
+
+<h1>Samdoez Blog</h1>
+
+<form action="/submit" method="post">
+    <label for="post">Post your comment</label><br/>
+    <input type="text" id="post" name="post"><br/>
+    <input type="submit" value="Post" >
+</form>
+
+<% if (locals.comment) { %> <!-- to know if comments exists in index.js-->
+       <% if (comment && comment.length > 0) { %> <!-- to know if comment and comment.length are not empty in index.js-->
+    <h1>Your Posts</h1>
+    <div class="space">
+        <% comment.forEach(function(post) { %> <!-- using forEach loop to loop through the array, where the callback function defines -->
+            <h2><%= post %></h2> <!-- what is to be done after each iteration-->
+        <% }); %>
+    </div>
+<% } else { %>
+    <h1>No post yet</h1>
+<% } %>
+    
+<% }  else { %>
+        <h1>No post yet</h1>
+<% } %>
+
+<%- include("footer.ejs") %>
